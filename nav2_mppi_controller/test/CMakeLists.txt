@@ -43,3 +43,11 @@ target_link_libraries(critics_tests
 if(${TEST_DEBUG_INFO})
   target_compile_definitions(critics_tests PUBLIC -DTEST_DEBUG_INFO)
 endif()
+
+nav2_add_gtest(route_deviation_bench route_deviation_bench.cpp)
+target_link_libraries(route_deviation_bench
+  mppi_controller
+  mppi_critics
+  rclcpp::rclcpp
+  rclcpp_lifecycle::rclcpp_lifecycle
+)
